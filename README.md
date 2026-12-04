@@ -2,6 +2,9 @@
 
 A Windows tray utility that changes the MAC address of one chosen network adapter, with an automatic rollback if you do not confirm the connection.
 
+## Status
+Pre-release. The tray starts and finds its adapter. Changing, restoring and rollback have not been tested on real hardware, and the installer's adapter picker has not been run.
+
 ## Requirements
 Windows PowerShell 5.1, the NetAdapter module, and administrator approval for each change.
 
