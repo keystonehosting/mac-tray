@@ -14,7 +14,7 @@ Windows PowerShell 5.1, the NetAdapter module, and administrator approval for ea
 3. Pick the adapter when asked. The choice is saved to config.json in %LOCALAPPDATA%\Alex-MAC-Tray.
 4. Right-click the tray icon (look under the hidden icons arrow).
 
-To use your own settings, copy config.example.json to config.json before installing.
+To supply settings for a first installation, copy config.example.json to config.json and fill in your adapter's GUID and permanent MAC address. Reinstalling keeps the installed config.json, including the selected adapter. The installer checks the configuration and adapter before asking a running tray to exit.
 
 ## Menu
 - Status: adapter, link, current and factory MAC, IPv4.

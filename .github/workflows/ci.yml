@@ -19,3 +19,9 @@ jobs:
             if ($errors.Count) { $bad++; $errors | ForEach-Object { Write-Host "$($_.Extent.File): $($_.Message)" } }
           }
           if ($bad) { exit 1 }
+      - name: Test installer with simulated adapters
+        shell: powershell
+        run: ./tests/Install.Tests.ps1
+      - name: Test Undo after a failed save
+        shell: powershell
+        run: ./tests/MAC-Tray.Tests.ps1

@@ -190,9 +190,11 @@ if ($Action -ne 'Tray') {
         $expected = if ($next -eq '') { $t.Profile.Permanent } else { $next }
         if (-not (Wait-Address $expected)) { throw 'Expected MAC and physical link were not confirmed within 30 seconds.' }
         if (-not (Confirm-Keep)) { throw 'Change was not confirmed. Restoring the prior setting.' }
-        $state.LastBefore = $previous
-        $state.Pending = $false
-        Save-State $state
+        # Keep the pending state's Undo target available if this save fails.
+        $confirmedState = $state.PSObject.Copy()
+        $confirmedState.LastBefore = $previous
+        $confirmedState.Pending = $false
+        Save-State $confirmedState
         $pending = $false
         Log "Kept $expected; address and physical link verified; application connectivity confirmed by user only."
         Message "MAC applied: $expected`r`nPhysical link is up. Use Status to see the current IP address."
